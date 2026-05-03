@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CodeArena - Submissions</title>
+<link rel="stylesheet" href="codestyles.css">
+
+<style>
+
+body{
+background:#0b1120;
+color:white;
+font-family:"Segoe UI",sans-serif;
+}
+
+/* PAGE */
+.page-wrap{
+padding:50px 40px;
+}
+
+/* TITLE */
+.page-title{
+font-size:68px;
+font-weight:800;
+line-height:1.1;
+}
+
+.page-desc{
+margin-top:18px;
+font-size:18px;
+color:#94a3b8;
+line-height:1.7;
+max-width:900px;
+}
+
+/* TABLE BOX */
+.table-box{
+margin-top:45px;
+background:#020617;
+border-radius:20px;
+overflow:hidden;
+box-shadow:0 10px 25px rgba(0,0,0,0.35);
+}
+
+/* HEADER */
+.table-head,
+.table-row{
+display:grid;
+grid-template-columns:1.5fr 1fr 1fr 1fr 1fr;
+gap:10px;
+padding:22px 25px;
+align-items:center;
+}
+
+.table-head{
+background:#111827;
+font-weight:700;
+font-size:16px;
+color:#60a5fa;
+}
+
+.table-row{
+border-top:1px solid rgba(255,255,255,0.04);
+transition:0.25s ease;
+}
+
+.table-row:hover{
+background:#111827;
+}
+
+/* STATUS */
+.accepted{
+color:#4ade80;
+font-weight:700;
+}
+
+.wrong{
+color:#f87171;
+font-weight:700;
+}
+
+.pending{
+color:#facc15;
+font-weight:700;
+}
+
+/* EMPTY */
+.empty-box{
+margin-top:35px;
+background:#020617;
+padding:40px;
+border-radius:18px;
+text-align:center;
+color:#94a3b8;
+font-size:18px;
+display:none;
+}
+
+/* BUTTON */
+.clear-btn{
+margin-top:30px;
+background:#3b82f6;
+border:none;
+padding:14px 24px;
+border-radius:12px;
+color:white;
+font-size:16px;
+font-weight:700;
+cursor:pointer;
+transition:0.25s ease;
+}
+
+.clear-btn:hover{
+background:#2563eb;
+transform:translateY(-3px);
+}
+
+/* MOBILE */
+@media(max-width:900px){
+
+.page-wrap{
+padding:35px 20px;
+}
+
+.page-title{
+font-size:46px;
+}
+
+.table-head,
+.table-row{
+grid-template-columns:1fr;
+gap:8px;
+padding:18px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+
+<div class="logo">CodeArena</div>
+
+<button class="user-btn"
+onclick="window.location.href='learner.html'">
+← Home
+</button>
+
+</nav>
+
+<div class="page-wrap">
+
+<h1 class="page-title">Submissions</h1>
+
+<p class="page-desc">
+Track all coding attempts, accepted answers and wrong submissions.
+Your latest activity appears here automatically.
+</p>
+
+<!-- TABLE -->
+<div class="table-box" id="tableBox">
+
+<div class="table-head">
+<div>Problem</div>
+<div>Language</div>
+<div>Status</div>
+<div>Date</div>
+<div>Time</div>
+</div>
+
+<div id="submissionRows"></div>
+
+</div>
+
+<!-- EMPTY -->
+<div class="empty-box" id="emptyBox">
+No submissions yet. Solve problems to see records here 🚀
+</div>
+
+<button class="clear-btn"
+onclick="clearSubmissions()">
+Clear History
+</button>
+
+</div>
+
+<script>
+
+let submissions =
+JSON.parse(localStorage.getItem("submissions")) || [];
+
+const rows =
+document.getElementById("submissionRows");
+
+const empty =
+document.getElementById("emptyBox");
+
+if(submissions.length === 0){
+
+document.getElementById("tableBox").style.display = "none";
+empty.style.display = "block";
+
+}else{
+
+submissions.reverse().forEach(item => {
+
+rows.innerHTML += `
+
+<div class="table-row">
+
+<div>${item.problem}</div>
+
+<div>${item.language}</div>
+
+<div class="${
+item.status === "Accepted"
+? "accepted"
+: "wrong"
+}">
+${item.status}
+</div>
+
+<div>${item.date}</div>
+
+<div>${item.time}</div>
+
+</div>
+
+`;
+
+});
+
+}
+
+/* CLEAR */
+function clearSubmissions(){
+
+localStorage.removeItem("submissions");
+location.reload();
+
+}
+
+</script>
+
+</body>
+</html>

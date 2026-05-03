@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CodeArena</title>
+<link rel="stylesheet" href="codestyles.css">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+
+<div class="logo">CodeArena</div>
+
+<ul class="nav-links">
+<li onclick="window.location.href='problems.html'">Problems</li>
+<li onclick="window.location.href='contest.html'">Contests</li>
+<li onclick="window.location.href='leaderboard.html'">Leaderboard</li>
+</ul>
+
+<div class="user-menu">
+<button class="user-btn" onclick="handleUserButton()">
+Select User ⬇
+</button>
+</div>
+
+</nav>
+
+<!-- PROFILE SIDEBAR -->
+<div id="profileSidebar" class="profile-sidebar">
+
+<span class="close-sidebar" onclick="toggleSidebar()">
+&times;
+</span>
+
+<h2 id="profileName">Guest</h2>
+<p id="profileEmail">Not Logged In</p>
+
+<hr>
+
+<p onclick="logout()">Logout</p>
+
+</div>
+
+<!-- HERO -->
+<section class="hero">
+
+<h1>Master the Art of Algorithms</h1>
+
+<p>
+CodeArena is the premier platform to practice competitive programming,
+compete in global contests, and elevate your coding skills.
+</p>
+
+<div class="buttons">
+
+<button class="primary"
+id="workBtn"
+onclick="handleWorkButton()">
+Let's Work →
+</button>
+
+<button class="secondary">
+View Contests
+</button>
+
+</div>
+
+</section>
+
+<!-- STATS -->
+<section class="stats">
+
+<div class="card">
+<h3>Registered Users</h3>
+<p id="usersCount">0</p>
+</div>
+
+<div class="card">
+<h3>Available Problems</h3>
+<p id="problemsCount">16</p>
+</div>
+
+<div class="card">
+<h3>Contests Hosted</h3>
+<p id="contestsCount">3</p>
+</div>
+
+</section>
+
+<!-- LOGIN -->
+<div id="loginPage" class="auth-page" style="display:none;">
+
+<div class="auth-container">
+
+<h2>Login</h2>
+
+<input type="email"
+id="loginEmail"
+placeholder="Email">
+
+<input type="password"
+id="loginPassword"
+placeholder="Password">
+
+<select id="loginRole" disabled>
+<option>
+Role will be detected automatically
+</option>
+</select>
+
+<button onclick="login()">
+Login
+</button>
+
+<p onclick="showSignup()">
+Go to Signup
+</p>
+
+</div>
+
+</div>
+
+<!-- SIGNUP -->
+<div id="signupPage" class="auth-page" style="display:none;">
+
+<div class="auth-container">
+
+<h2>Signup</h2>
+
+<input type="email"
+id="signupEmail"
+placeholder="Email">
+
+<input type="password"
+id="signupPassword"
+placeholder="Password">
+
+<select id="signupRole">
+
+<option value="Learner">
+Learner
+</option>
+
+<option value="Administrator">
+Administrator
+</option>
+
+</select>
+
+<button onclick="signup()">
+Sign Up
+</button>
+
+<p onclick="showLogin()">
+Go to Login
+</p>
+
+</div>
+
+</div>
+
+<script>
+
+/* LIVE STATS */
+fetch("http://localhost:3000/stats")
+.then(res => res.json())
+.then(data => {
+
+document.getElementById("usersCount").innerText =
+data.users;
+
+document.getElementById("problemsCount").innerText =
+data.problems;
+
+document.getElementById("contestsCount").innerText =
+data.contests;
+
+});
+
+/* USER BUTTON */
+function handleUserButton(){
+
+const user =
+localStorage.getItem("loggedUser");
+
+if(user){
+
+toggleSidebar();
+
+}else{
+
+openLogin();
+
+}
+
+}
+
+/* WORK BUTTON */
+function handleWorkButton(){
+
+const user =
+localStorage.getItem("loggedUser");
+
+const role =
+localStorage.getItem("userRole");
+
+if(!user){
+
+openLogin();
+return;
+
+}
+
+if(role === "Administrator"){
+
+window.location.href = "admin.html";
+
+}else{
+
+window.location.href = "learner.html";
+
+}
+
+}
+
+/* SIDEBAR */
+function toggleSidebar(){
+
+document.getElementById("profileSidebar")
+.classList.toggle("active");
+
+}
+
+/* OPEN FORMS */
+function openLogin(){
+
+document.getElementById("loginPage").style.display =
+"flex";
+
+document.getElementById("signupPage").style.display =
+"none";
+
+}
+
+function openSignup(){
+
+document.getElementById("signupPage").style.display =
+"flex";
+
+document.getElementById("loginPage").style.display =
+"none";
+
+}
+
+function showSignup(){
+openSignup();
+}
+
+function showLogin(){
+openLogin();
+}
+
+/* LOGIN */
+async function login(){
+
+const email =
+document.getElementById("loginEmail").value;
+
+const password =
+document.getElementById("loginPassword").value;
+
+const res = await fetch(
+"http://localhost:3000/login",
+{
+method:"POST",
+headers:{
+"Content-Type":"application/json"
+},
+body:JSON.stringify({
+email,
+password
+})
+});
+
+const data = await res.json();
+
+alert(data.message);
+
+if(data.message === "Login successful"){
+
+localStorage.setItem(
+"loggedUser",
+email
+);
+
+localStorage.setItem(
+"userRole",
+data.role
+);
+
+updateUserProfile();
+
+document.getElementById("loginPage").style.display =
+"none";
+
+}
+
+}
+
+/* SIGNUP */
+async function signup(){
+
+const email =
+document.getElementById("signupEmail").value;
+
+const password =
+document.getElementById("signupPassword").value;
+
+const role =
+document.getElementById("signupRole").value;
+
+const res = await fetch(
+"http://localhost:3000/signup",
+{
+method:"POST",
+headers:{
+"Content-Type":"application/json"
+},
+body:JSON.stringify({
+email,
+password,
+role
+})
+});
+
+const data = await res.json();
+
+alert(data.message);
+
+if(data.message === "Signup successful"){
+
+showLogin();
+
+}
+
+}
+
+/* CLICK OUTSIDE CLOSE */
+document.addEventListener("click", function(e){
+
+const login =
+document.getElementById("loginPage");
+
+const signup =
+document.getElementById("signupPage");
+
+if(e.target === login){
+login.style.display = "none";
+}
+
+if(e.target === signup){
+signup.style.display = "none";
+}
+
+});
+
+/* PROFILE UPDATE */
+function updateUserProfile(){
+
+const user =
+localStorage.getItem("loggedUser");
+
+if(user){
+
+const username =
+user.split("@")[0];
+
+document.querySelector(".user-btn").innerText =
+username + " ⬇";
+
+document.getElementById("profileName").innerText =
+username;
+
+document.getElementById("profileEmail").innerText =
+user;
+
+}
+
+}
+
+/* LOGOUT */
+function logout(){
+
+localStorage.removeItem("loggedUser");
+localStorage.removeItem("userRole");
+
+location.reload();
+
+}
+
+/* AUTO LOAD */
+updateUserProfile();
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CodeArena - Solve Problem</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:"Segoe UI",sans-serif;
+}
+
+body{
+background:#0b1120;
+color:#e5e7eb;
+}
+
+/* NAVBAR */
+.navbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:18px 40px;
+background:#020617;
+}
+
+.logo{
+font-size:28px;
+font-weight:700;
+color:white;
+}
+
+.back-btn{
+background:#1e293b;
+color:white;
+border:none;
+padding:10px 16px;
+border-radius:8px;
+cursor:pointer;
+}
+
+.back-btn:hover{
+background:#334155;
+}
+
+/* MAIN */
+.container{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:25px;
+padding:30px 40px;
+}
+
+/* LEFT */
+.problem-box{
+background:#020617;
+padding:28px;
+border-radius:14px;
+}
+
+.problem-box h1{
+font-size:34px;
+margin-bottom:12px;
+}
+
+.problem-box h3{
+margin-top:22px;
+margin-bottom:8px;
+}
+
+.problem-box p{
+color:#94a3b8;
+line-height:1.7;
+}
+
+/* RIGHT */
+.editor-box{
+background:#020617;
+padding:24px;
+border-radius:14px;
+}
+
+.top-bar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:15px;
+}
+
+select{
+background:#1e293b;
+color:white;
+border:none;
+padding:10px;
+border-radius:8px;
+cursor:pointer;
+}
+
+textarea{
+width:100%;
+height:350px;
+resize:none;
+border:none;
+outline:none;
+padding:18px;
+border-radius:12px;
+background:#111827;
+color:#22c55e;
+font-family:monospace;
+font-size:15px;
+line-height:1.5;
+}
+
+.submit-btn{
+margin-top:14px;
+width:100%;
+padding:13px;
+border:none;
+border-radius:10px;
+background:#3b82f6;
+color:white;
+font-weight:700;
+cursor:pointer;
+}
+
+.submit-btn:hover{
+background:#2563eb;
+}
+
+/* SOLUTION BOX */
+.solution-box{
+margin-top:15px;
+background:#111827;
+padding:18px;
+border-radius:12px;
+display:none;
+white-space:pre-wrap;
+font-family:monospace;
+color:#22c55e;
+}
+
+/* POPUP */
+.popup{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.7);
+display:none;
+justify-content:center;
+align-items:center;
+z-index:5000;
+}
+
+.popup-content{
+background:#020617;
+padding:28px;
+border-radius:14px;
+width:360px;
+text-align:center;
+}
+
+.popup-content h2{
+margin-bottom:14px;
+}
+
+.popup-content p{
+color:#94a3b8;
+margin-bottom:20px;
+line-height:1.6;
+}
+
+.popup-buttons{
+display:flex;
+gap:10px;
+justify-content:center;
+}
+
+.popup-buttons button{
+padding:10px 16px;
+border:none;
+border-radius:8px;
+cursor:pointer;
+font-weight:600;
+}
+
+.try-btn{
+background:#1e293b;
+color:white;
+}
+
+.show-btn{
+background:#3b82f6;
+color:white;
+}
+
+/* MOBILE */
+@media(max-width:1000px){
+.container{
+grid-template-columns:1fr;
+}
+}
+
+@media(max-width:700px){
+
+.navbar{
+padding:18px 20px;
+}
+
+.container{
+padding:20px;
+}
+
+textarea{
+height:280px;
+}
+
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+
+<div class="logo">CodeArena</div>
+
+<button class="back-btn" onclick="history.back()">
+← Back
+</button>
+
+</nav>
+
+<!-- MAIN -->
+<div class="container">
+
+<!-- LEFT -->
+<div class="problem-box">
+
+<h1 id="title">Loading...</h1>
+
+<h3>Problem Statement</h3>
+<p id="statement"></p>
+
+<h3>Hint</h3>
+<p id="hint"></p>
+
+<h3>Example Input</h3>
+<p id="input"></p>
+
+<h3>Example Output</h3>
+<p id="exampleOutput"></p>
+
+</div>
+
+<!-- RIGHT -->
+<div class="editor-box">
+
+<div class="top-bar">
+
+<h2>Compiler</h2>
+
+<select id="language">
+<option>C++</option>
+<option>Python</option>
+<option>Java</option>
+<option>JavaScript</option>
+
+</select>
+
+</div>
+
+<textarea id="codeArea">
+// Write your code here
+</textarea>
+
+<button class="submit-btn" onclick="submitCode()">
+Submit Solution
+</button>
+
+<div class="solution-box" id="solutionBox"></div>
+
+</div>
+
+</div>
+
+<!-- POPUP -->
+<div class="popup" id="popup">
+
+<div class="popup-content">
+
+<h2 id="popupTitle"></h2>
+
+<p id="popupMessage"></p>
+
+<div class="popup-buttons" id="popupButtons"></div>
+
+</div>
+
+</div>
+
+<script>
+
+/* DATABASE */
+
+const problems = {
+
+/* BEGINNER */
+sum:{
+title:"Sum of Two Numbers",
+statement:"Given A and B, print their sum.",
+hint:"Use + operator.",
+input:"5 7",
+output:"12",
+keywords:["+", "sum", "print", "cout"]
+},
+
+difference:{
+title:"Difference of Two Numbers",
+statement:"Given A and B, print A - B.",
+hint:"Use subtraction operator.",
+input:"9 4",
+output:"5",
+keywords:["-", "print", "cout"]
+},
+
+product:{
+title:"Product of Two Numbers",
+statement:"Given A and B, print their product.",
+hint:"Use multiplication operator.",
+input:"3 4",
+output:"12",
+keywords:["*", "print", "cout"]
+},
+
+factorial:{
+title:"Factorial of Number",
+statement:"Given N, print factorial of N.",
+hint:"Use loop or recursion.",
+input:"5",
+output:"120",
+keywords:["for","while","*"]
+},
+
+/* INTERMEDIATE */
+arraymax:{
+title:"Largest Element in Array",
+statement:"Find largest element in array.",
+hint:"Traverse array and compare values.",
+input:"1 9 2 7 3",
+output:"9",
+keywords:["for","max","loop"]
+},
+
+reversearray:{
+title:"Reverse Array",
+statement:"Reverse the given array.",
+hint:"Use two pointers or reverse loop.",
+input:"1 2 3 4",
+output:"4 3 2 1",
+keywords:["for","reverse"]
+},
+
+palindrome:{
+title:"Palindrome String",
+statement:"Check whether string is palindrome.",
+hint:"Compare string with reverse.",
+input:"madam",
+output:"Palindrome",
+keywords:["reverse","if","=="]
+},
+
+vowels:{
+title:"Count Vowels",
+statement:"Count vowels in string.",
+hint:"Check a,e,i,o,u.",
+input:"hello",
+output:"2",
+keywords:["for","if"]
+},
+
+recursionsum:{
+title:"Sum Using Recursion",
+statement:"Find sum of first N numbers.",
+hint:"Use f(n)=n+f(n-1).",
+input:"5",
+output:"15",
+keywords:["function","return"]
+},
+
+recursionfactorial:{
+title:"Factorial Using Recursion",
+statement:"Find factorial using recursion.",
+hint:"Use n*f(n-1).",
+input:"5",
+output:"120",
+keywords:["return","function"]
+},
+
+/* PROFESSIONAL */
+knapsack:{
+title:"0/1 Knapsack",
+statement:"Maximize value under weight capacity.",
+hint:"Use DP table.",
+input:"N=4 W=8",
+output:"Optimal Value",
+keywords:["dp"]
+},
+
+lis:{
+title:"Longest Increasing Subsequence",
+statement:"Find LIS length.",
+hint:"Use DP or binary search.",
+input:"1 5 2 3 4",
+output:"4",
+keywords:["dp"]
+},
+
+bfs:{
+title:"BFS Traversal",
+statement:"Perform BFS on graph.",
+hint:"Use queue.",
+input:"Graph",
+output:"Traversal",
+keywords:["queue"]
+},
+
+dijkstra:{
+title:"Shortest Path",
+statement:"Find shortest path.",
+hint:"Use priority queue.",
+input:"Weighted Graph",
+output:"Distances",
+keywords:["priority","queue"]
+},
+
+rangesum:{
+title:"Range Sum Query",
+statement:"Answer sum queries.",
+hint:"Use segment tree.",
+input:"Array + Queries",
+output:"Sum",
+keywords:["tree"]
+},
+
+rangemin:{
+title:"Range Minimum Query",
+statement:"Find minimum in ranges.",
+hint:"Use segment tree.",
+input:"Array + Queries",
+output:"Minimum",
+keywords:["tree"]
+}
+
+};
+
+/* GET URL */
+const params = new URLSearchParams(window.location.search);
+const id = params.get("id");
+
+let current;
+
+if (problems[id]) {
+   current = problems[id];
+} else {
+   current = problems["sum"];
+}
+/* LOAD DATA */
+document.getElementById("title").innerText = current.title;
+document.getElementById("statement").innerText = current.statement;
+document.getElementById("hint").innerText = current.hint;
+document.getElementById("input").innerText = current.input;
+document.getElementById("exampleOutput").innerText = current.output;
+
+/* SUBMIT */
+
+function submitCode(){
+
+const code =
+document.getElementById("codeArea").value.toLowerCase().trim();
+
+const lang =
+document.getElementById("language").value;
+
+let correct = false;
+
+/* CURRENT PROBLEM ID */
+const params = new URLSearchParams(window.location.search);
+const id = params.get("id");
+
+/* BEGINNER CHECKS */
+
+/* SUM */
+if(id === "sum"){
+
+if(
+code.includes("+") &&
+(
+code.includes("print") ||
+code.includes("cout") ||
+code.includes("console.log") ||
+code.includes("system.out")
+)
+){
+correct = true;
+}
+
+}
+
+/* DIFFERENCE */
+else if(id === "difference"){
+
+if(
+code.includes("-") &&
+!code.includes("+") &&
+(
+code.includes("print") ||
+code.includes("cout") ||
+code.includes("console.log") ||
+code.includes("system.out")
+)
+){
+correct = true;
+}
+
+}
+
+/* PRODUCT */
+else if(id === "product"){
+
+if(
+code.includes("*") &&
+(
+code.includes("print") ||
+code.includes("cout") ||
+code.includes("console.log") ||
+code.includes("system.out")
+)
+){
+correct = true;
+}
+
+}
+
+/* FACTORIAL */
+else if(id === "factorial"){
+
+if(
+(
+code.includes("for") ||
+code.includes("while") ||
+code.includes("def") ||
+code.includes("function")
+)
+&& code.includes("*")
+){
+correct = true;
+}
+
+}
+
+/* INTERMEDIATE */
+
+/* ARRAY MAX */
+else if(id === "arraymax"){
+
+if(
+code.includes("max") ||
+code.includes("largest")
+){
+correct = true;
+}
+
+}
+
+/* REVERSE ARRAY */
+else if(id === "reversearray"){
+
+if(
+code.includes("reverse") ||
+code.includes("[::-1]") ||
+code.includes("swap")
+){
+correct = true;
+}
+
+}
+
+/* PALINDROME */
+else if(id === "palindrome"){
+
+if(
+code.includes("reverse") ||
+code.includes("[::-1]") ||
+code.includes("==")
+){
+correct = true;
+}
+
+}
+
+/* VOWELS */
+else if(id === "vowels"){
+
+if(
+code.includes("a") &&
+code.includes("e") &&
+code.includes("i") &&
+code.includes("o") &&
+code.includes("u")
+){
+correct = true;
+}
+
+}
+
+/* RECURSION SUM */
+else if(id === "recursionsum"){
+
+if(
+code.includes("return") &&
+code.includes("(")
+){
+correct = true;
+}
+
+}
+
+/* RECURSION FACTORIAL */
+else if(id === "recursionfactorial"){
+
+if(
+code.includes("return") &&
+code.includes("*")
+){
+correct = true;
+}
+
+}
+
+/* PROFESSIONAL */
+
+/* KNAPSACK */
+else if(id === "knapsack"){
+
+if(
+code.includes("dp")
+){
+correct = true;
+}
+
+}
+
+/* LIS */
+else if(id === "lis"){
+
+if(
+code.includes("dp") ||
+code.includes("binary")
+){
+correct = true;
+}
+
+}
+
+/* BFS */
+else if(id === "bfs"){
+
+if(
+code.includes("queue")
+){
+correct = true;
+}
+
+}
+
+/* DIJKSTRA */
+else if(id === "dijkstra"){
+
+if(
+code.includes("priority") ||
+code.includes("heap")
+){
+correct = true;
+}
+
+}
+
+/* RANGE SUM */
+else if(id === "rangesum"){
+
+if(
+code.includes("tree")
+){
+correct = true;
+}
+
+}
+
+/* RANGE MIN */
+else if(id === "rangemin"){
+
+if(
+code.includes("tree")
+){
+correct = true;
+}
+
+}
+
+/* SAVE STATUS */
+
+if(correct){
+
+localStorage.setItem(id,"correct");
+showSuccess();
+
+}else{
+
+localStorage.setItem(id,"wrong");
+showFail();
+
+}
+
+}
+/* SUCCESS */
+function showSuccess(){
+
+/* SAVE SUBMISSION HISTORY */
+
+const lang =
+document.getElementById("language").value;
+
+const now = new Date();
+
+const date =
+now.toLocaleDateString();
+
+const time =
+now.toLocaleTimeString();
+
+let submissions =
+JSON.parse(localStorage.getItem("submissions")) || [];
+
+/* ADD NEW RECORD */
+
+submissions.push({
+
+problem: current.title,
+language: lang,
+status: "Accepted",
+date: date,
+time: time
+
+});
+
+localStorage.setItem(
+"submissions",
+JSON.stringify(submissions)
+);
+
+/*  SUCCESS POPUP */
+
+document.getElementById("popup").style.display="flex";
+
+document.getElementById("popupTitle").innerText =
+" Correct Solution";
+
+document.getElementById("popupMessage").innerText =
+"Great job! You solved the problem successfully.";
+
+document.getElementById("popupButtons").innerHTML =
+`<button class="show-btn" onclick="closePopup()">Continue</button>`;
+
+}
+
+/* FAIL */
+function showFail(){
+
+/* SAVE SUBMISSION HISTORY */
+
+const lang =
+document.getElementById("language").value;
+
+const now = new Date();
+
+const date =
+now.toLocaleDateString();
+
+const time =
+now.toLocaleTimeString();
+
+let submissions =
+JSON.parse(localStorage.getItem("submissions")) || [];
+
+/* ADD NEW RECORD */
+
+submissions.push({
+
+problem: current.title,
+language: lang,
+status: "Wrong Answer",
+date: date,
+time: time
+
+});
+
+localStorage.setItem(
+"submissions",
+JSON.stringify(submissions)
+);
+
+document.getElementById("popup").style.display="flex";
+
+document.getElementById("popupTitle").innerText =
+" Wrong Answer";
+
+document.getElementById("popupMessage").innerText =
+"Entered code is wrong. Try again or view solution.";
+
+document.getElementById("popupButtons").innerHTML =
+`
+<button class="try-btn" onclick="closePopup()">
+Try Again
+</button>
+
+<button class="show-btn" onclick="showSolution()">
+Show Correct Code
+</button>
+`;
+
+}
+
+/* CLOSE */
+function closePopup(){
+document.getElementById("popup").style.display="none";
+}
+
+/* SHOW SOLUTION */
+function showSolution(){
+
+closePopup();
+
+const lang =
+document.getElementById("language").value;
+
+const box =
+document.getElementById("solutionBox");
+
+box.style.display = "block";
+
+const params = new URLSearchParams(window.location.search);
+const id = params.get("id");
+
+/* VERY BASIC BEGINNER STYLE SOLUTIONS */
+
+const solutions = {
+
+/* ================= SUM ================= */
+sum:{
+
+"C++":
+`#include <iostream>
+using namespace std;
+
+int main(){
+
+int a;
+int b;
+int c;
+
+cin >> a;
+cin >> b;
+
+c = a + b;
+
+cout << c;
+
+return 0;
+}`,
+
+"Python":
+`a = int(input())
+b = int(input())
+
+c = a + b
+
+print(c)`,
+
+"JavaScript":
+`let a = 5;
+let b = 7;
+
+let c = a + b;
+
+console.log(c);`,
+
+"Java":
+`import java.util.Scanner;
+
+class Main{
+
+public static void main(String[] args){
+
+Scanner sc = new Scanner(System.in);
+
+int a;
+int b;
+int c;
+
+a = sc.nextInt();
+b = sc.nextInt();
+
+c = a + b;
+
+System.out.println(c);
+
+}
+
+}`
+},
+
+/* ================= DIFFERENCE ================= */
+difference:{
+
+"C++":
+`#include <iostream>
+using namespace std;
+
+int main(){
+
+int a;
+int b;
+int c;
+
+cin >> a;
+cin >> b;
+
+c = a - b;
+
+cout << c;
+
+return 0;
+}`,
+
+"Python":
+`a = int(input())
+b = int(input())
+
+c = a - b
+
+print(c)`,
+
+"JavaScript":
+`let a = 9;
+let b = 4;
+
+let c = a - b;
+
+console.log(c);`,
+
+"Java":
+`import java.util.Scanner;
+
+class Main{
+
+public static void main(String[] args){
+
+Scanner sc = new Scanner(System.in);
+
+int a;
+int b;
+int c;
+
+a = sc.nextInt();
+b = sc.nextInt();
+
+c = a - b;
+
+System.out.println(c);
+
+}
+
+}`
+},
+
+/* ================= PRODUCT ================= */
+product:{
+
+"C++":
+`#include <iostream>
+using namespace std;
+
+int main(){
+
+int a;
+int b;
+int c;
+
+cin >> a;
+cin >> b;
+
+c = a * b;
+
+cout << c;
+
+return 0;
+}`,
+
+"Python":
+`a = int(input())
+b = int(input())
+
+c = a * b
+
+print(c)`,
+
+"JavaScript":
+`let a = 3;
+let b = 4;
+
+let c = a * b;
+
+console.log(c);`,
+
+"Java":
+`import java.util.Scanner;
+
+class Main{
+
+public static void main(String[] args){
+
+Scanner sc = new Scanner(System.in);
+
+int a;
+int b;
+int c;
+
+a = sc.nextInt();
+b = sc.nextInt();
+
+c = a * b;
+
+System.out.println(c);
+
+}
+
+}`
+},
+
+/* ================= FACTORIAL ================= */
+factorial:{
+
+"C++":
+`#include <iostream>
+using namespace std;
+
+int main(){
+
+int n;
+int fact;
+int i;
+
+cin >> n;
+
+fact = 1;
+
+for(i=1;i<=n;i++){
+
+fact = fact * i;
+
+}
+
+cout << fact;
+
+return 0;
+}`,
+
+"Python":
+`n = int(input())
+
+fact = 1
+i = 1
+
+while i <= n:
+
+    fact = fact * i
+    i = i + 1
+
+print(fact)`,
+
+"JavaScript":
+`let n = 5;
+let fact = 1;
+let i = 1;
+
+while(i <= n){
+
+fact = fact * i;
+i = i + 1;
+
+}
+
+console.log(fact);`,
+
+"Java":
+`import java.util.Scanner;
+
+class Main{
+
+public static void main(String[] args){
+
+Scanner sc = new Scanner(System.in);
+
+int n;
+int fact;
+int i;
+
+n = sc.nextInt();
+
+fact = 1;
+
+for(i=1;i<=n;i++){
+
+fact = fact * i;
+
+}
+
+System.out.println(fact);
+
+}
+
+}`
+}
+
+};
+
+/* SHOW SOLUTION */
+
+if(solutions[id] && solutions[id][lang]){
+
+box.innerText = solutions[id][lang];
+
+}else{
+
+box.innerText =
+"Basic solution not added yet for this problem.";
+
+}
+
+}
+
+</script>
+
+</body>
+</html>

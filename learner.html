@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CodeArena - Learner Panel</title>
+<link rel="stylesheet" href="codestyles.css">
+
+<style>
+
+body{
+background:#0b1120;
+color:white;
+font-family:"Segoe UI",sans-serif;
+}
+
+/* PAGE */
+.page-wrap{
+padding:50px 40px;
+max-width:1200px;
+margin:auto;
+}
+
+/* HEADER */
+.page-title{
+font-size:68px;
+font-weight:800;
+line-height:1.1;
+}
+
+.page-desc{
+margin-top:18px;
+font-size:18px;
+color:#94a3b8;
+line-height:1.7;
+max-width:950px;
+}
+
+/* STATS */
+.stat-grid{
+margin-top:40px;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:22px;
+}
+
+.stat-card{
+background:#020617;
+padding:28px;
+border-radius:18px;
+transition:0.25s ease;
+}
+
+.stat-card:hover{
+transform:translateY(-6px);
+border:1px solid #3b82f6;
+}
+
+.stat-card h2{
+font-size:38px;
+margin-bottom:8px;
+}
+
+.stat-card p{
+color:#94a3b8;
+font-size:16px;
+}
+
+/* ACTIONS */
+.action-grid{
+margin-top:40px;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:24px;
+}
+
+.action-card{
+background:#020617;
+padding:30px;
+border-radius:20px;
+cursor:pointer;
+transition:0.28s ease;
+position:relative;
+overflow:hidden;
+}
+
+.action-card::before{
+content:"";
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:4px;
+background:#3b82f6;
+transform:scaleX(0);
+transform-origin:left;
+transition:0.28s ease;
+}
+
+.action-card:hover{
+transform:translateY(-8px);
+box-shadow:0 14px 28px rgba(0,0,0,0.35);
+}
+
+.action-card:hover::before{
+transform:scaleX(1);
+}
+
+.action-card h3{
+font-size:28px;
+margin-bottom:12px;
+}
+
+.action-card p{
+color:#94a3b8;
+line-height:1.7;
+}
+
+/* RECENT */
+.recent-box{
+margin-top:45px;
+background:#020617;
+padding:30px;
+border-radius:20px;
+}
+
+.recent-box h2{
+font-size:34px;
+margin-bottom:20px;
+}
+
+.row{
+padding:16px 0;
+border-bottom:1px solid rgba(255,255,255,0.05);
+display:flex;
+justify-content:space-between;
+gap:20px;
+flex-wrap:wrap;
+}
+
+.row:last-child{
+border-bottom:none;
+}
+
+.accepted{
+color:#4ade80;
+font-weight:700;
+}
+
+.wrong{
+color:#f87171;
+font-weight:700;
+}
+
+.empty{
+color:#94a3b8;
+}
+
+/* MOBILE */
+@media(max-width:900px){
+
+.page-wrap{
+padding:35px 20px;
+}
+
+.page-title{
+font-size:46px;
+}
+
+.row{
+flex-direction:column;
+gap:8px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+
+<div class="logo">CodeArena</div>
+
+<button class="user-btn"
+onclick="window.location.href='codearena.html'">
+← Home
+</button>
+
+</nav>
+
+<div class="page-wrap">
+
+<h1 class="page-title">Learner Panel</h1>
+
+<p class="page-desc">
+Track your progress, solve coding challenges, review submissions
+and continue improving every day.
+</p>
+
+<!-- STATS -->
+<div class="stat-grid">
+
+<div class="stat-card">
+<h2 id="completedCount">0</h2>
+<p>Problems Completed</p>
+</div>
+
+<div class="stat-card">
+<h2 id="submissionCount">0</h2>
+<p>Total Submissions</p>
+</div>
+
+<div class="stat-card">
+<h2 id="wrongCount">0</h2>
+<p>Wrong Attempts</p>
+</div>
+
+<div class="stat-card">
+<h2 id="rankText">Beginner</h2>
+<p>Current Rank</p>
+</div>
+
+</div>
+
+<!-- ACTIONS -->
+<div class="action-grid">
+
+<div class="action-card"
+onclick="location.href='problems.html'">
+
+<h3>Start Solving</h3>
+
+<p>
+Choose problems by level and begin coding practice.
+</p>
+
+</div>
+
+<div class="action-card"
+onclick="location.href='submission.html'">
+
+<h3>My Submissions</h3>
+
+<p>
+Review accepted and wrong answers.
+</p>
+
+</div>
+
+<div class="action-card"
+onclick="location.href='leaderboard.html'">
+
+<h3>Leaderboard</h3>
+
+<p>
+See top performers and compare progress.
+</p>
+
+</div>
+
+</div>
+
+<!-- RECENT -->
+<div class="recent-box">
+
+<h2>Recent Activity</h2>
+
+<div id="recentArea"></div>
+
+</div>
+
+</div>
+
+<script>
+
+/* LOAD SUBMISSIONS */
+let submissions =
+JSON.parse(localStorage.getItem("submissions")) || [];
+
+let completed = 0;
+let wrong = 0;
+
+let solvedSet = new Set();
+
+submissions.forEach(item => {
+
+if(item.status === "Accepted"){
+
+completed++;
+solvedSet.add(item.problem);
+
+}else{
+
+wrong++;
+
+}
+
+});
+
+document.getElementById("completedCount").innerText =
+solvedSet.size;
+
+document.getElementById("submissionCount").innerText =
+submissions.length;
+
+document.getElementById("wrongCount").innerText =
+wrong;
+
+/* RANK */
+let rank = "Beginner";
+
+if(solvedSet.size >= 5){
+rank = "Intermediate";
+}
+
+if(solvedSet.size >= 10){
+rank = "Professional";
+}
+
+document.getElementById("rankText").innerText =
+rank;
+
+/* RECENT ACTIVITY */
+let recent =
+document.getElementById("recentArea");
+
+if(submissions.length === 0){
+
+recent.innerHTML =
+`<div class="empty">
+No activity yet. Start solving 🚀
+</div>`;
+
+}else{
+
+let latest =
+submissions.slice(-5).reverse();
+
+latest.forEach(item => {
+
+recent.innerHTML += `
+<div class="row">
+
+<div>${item.problem}</div>
+
+<div class="${
+item.status === "Accepted"
+? "accepted"
+: "wrong"
+}">
+${item.status}
+</div>
+
+</div>
+`;
+
+});
+
+}
+
+</script>
+
+</body>
+</html>

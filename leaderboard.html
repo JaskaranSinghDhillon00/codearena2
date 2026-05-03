@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CodeArena - Leaderboard</title>
+<link rel="stylesheet" href="codestyles.css">
+
+<style>
+
+body{
+background:#0b1120;
+color:white;
+font-family:"Segoe UI",sans-serif;
+}
+
+.page-wrap{
+padding:50px 40px;
+max-width:1350px;
+margin:auto;
+}
+
+.page-title{
+font-size:72px;
+font-weight:800;
+line-height:1.1;
+}
+
+.page-desc{
+margin-top:18px;
+font-size:18px;
+color:#94a3b8;
+line-height:1.7;
+max-width:950px;
+}
+
+/* PODIUM */
+.podium{
+margin-top:45px;
+display:grid;
+grid-template-columns:1fr 1fr 1fr;
+gap:24px;
+align-items:end;
+}
+
+.podium-card{
+background:#020617;
+border-radius:24px;
+padding:28px;
+text-align:center;
+position:relative;
+overflow:hidden;
+box-shadow:0 12px 28px rgba(0,0,0,0.35);
+transition:0.28s ease;
+}
+
+.podium-card:hover{
+transform:translateY(-8px);
+}
+
+.podium-card::before{
+content:"";
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:5px;
+background:#3b82f6;
+}
+
+.first{
+min-height:320px;
+}
+
+.second{
+min-height:270px;
+}
+
+.third{
+min-height:240px;
+}
+
+.place{
+font-size:48px;
+font-weight:900;
+margin-bottom:10px;
+color:#60a5fa;
+}
+
+.avatar{
+width:85px;
+height:85px;
+border-radius:50%;
+background:#111827;
+margin:12px auto;
+display:flex;
+justify-content:center;
+align-items:center;
+font-size:32px;
+font-weight:800;
+}
+
+.name{
+font-size:28px;
+font-weight:800;
+margin-top:10px;
+}
+
+.meta{
+margin-top:10px;
+color:#94a3b8;
+line-height:1.7;
+}
+
+/* TABLE */
+.section-title{
+margin-top:60px;
+font-size:38px;
+font-weight:800;
+margin-bottom:22px;
+}
+
+.table-box{
+background:#020617;
+border-radius:24px;
+overflow:hidden;
+box-shadow:0 12px 28px rgba(0,0,0,0.35);
+}
+
+.row-head,
+.row{
+display:grid;
+grid-template-columns:0.8fr 2fr 1fr 1fr 1fr;
+gap:15px;
+padding:22px 24px;
+align-items:center;
+}
+
+.row-head{
+background:#111827;
+font-weight:800;
+color:#60a5fa;
+}
+
+.row{
+border-top:1px solid rgba(255,255,255,0.05);
+transition:0.22s ease;
+}
+
+.row:hover{
+background:#111827;
+}
+
+.rank{
+font-weight:900;
+font-size:20px;
+color:#60a5fa;
+}
+
+.level{
+padding:6px 12px;
+border-radius:999px;
+display:inline-block;
+font-size:14px;
+font-weight:700;
+background:#111827;
+}
+
+.footer-note{
+margin-top:22px;
+color:#94a3b8;
+font-size:15px;
+}
+
+/* MOBILE */
+@media(max-width:950px){
+
+.page-wrap{
+padding:35px 20px;
+}
+
+.page-title{
+font-size:48px;
+}
+
+.podium{
+grid-template-columns:1fr;
+}
+
+.first,.second,.third{
+min-height:auto;
+}
+
+.row-head,
+.row{
+grid-template-columns:1fr;
+gap:8px;
+}
+
+.section-title{
+font-size:30px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+
+<div class="logo">CodeArena</div>
+
+<button class="user-btn"
+onclick="window.location.href='codearena.html'">
+← Home
+</button>
+
+</nav>
+
+<div class="page-wrap">
+
+<h1 class="page-title">Leaderboard</h1>
+
+<p class="page-desc">
+See the strongest coders on CodeArena. Rankings are based on
+problems solved, contest performance and consistency.
+</p>
+
+<!-- TOP 3 -->
+<div class="podium">
+
+<div class="podium-card second">
+<div class="place">#2</div>
+<div class="avatar">A</div>
+<div class="name">Aryan</div>
+<div class="meta">
+Rating: 1840<br>
+Solved: 96
+</div>
+</div>
+
+<div class="podium-card first">
+<div class="place">#1</div>
+<div class="avatar">J</div>
+<div class="name">Jaskaran</div>
+<div class="meta">
+Rating: 1965<br>
+Solved: 112
+</div>
+</div>
+
+<div class="podium-card third">
+<div class="place">#3</div>
+<div class="avatar">R</div>
+<div class="name">Rahul</div>
+<div class="meta">
+Rating: 1760<br>
+Solved: 88
+</div>
+</div>
+
+</div>
+
+<!-- FULL TABLE -->
+<h2 class="section-title">Global Rankings</h2>
+
+<div class="table-box">
+
+<div class="row-head">
+<div>Rank</div>
+<div>User</div>
+<div>Rating</div>
+<div>Solved</div>
+<div>Level</div>
+</div>
+
+<div class="row">
+<div class="rank">#1</div>
+<div>Jaskaran</div>
+<div>1965</div>
+<div>112</div>
+<div><span class="level">Professional</span></div>
+</div>
+
+<div class="row">
+<div class="rank">#2</div>
+<div>Aryan</div>
+<div>1840</div>
+<div>96</div>
+<div><span class="level">Professional</span></div>
+</div>
+
+<div class="row">
+<div class="rank">#3</div>
+<div>Rahul</div>
+<div>1760</div>
+<div>88</div>
+<div><span class="level">Intermediate</span></div>
+</div>
+
+<div class="row">
+<div class="rank">#4</div>
+<div>Priya</div>
+<div>1685</div>
+<div>79</div>
+<div><span class="level">Intermediate</span></div>
+</div>
+
+<div class="row">
+<div class="rank">#5</div>
+<div>Harsh</div>
+<div>1590</div>
+<div>71</div>
+<div><span class="level">Intermediate</span></div>
+</div>
+
+<div class="row">
+<div class="rank">#6</div>
+<div>Neha</div>
+<div>1480</div>
+<div>58</div>
+<div><span class="level">Beginner</span></div>
+</div>
+
+</div>
+
+<p class="footer-note">
+Leaderboard updates automatically as users solve problems and perform in contests.
+</p>
+
+</div>
+
+</body>
+</html>

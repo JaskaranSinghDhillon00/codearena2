@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CodeArena - Past Contests</title>
+<link rel="stylesheet" href="codestyles.css">
+
+<style>
+
+body{
+background:#0b1120;
+color:white;
+font-family:"Segoe UI",sans-serif;
+}
+
+.page-wrap{
+padding:50px 40px;
+max-width:1300px;
+margin:auto;
+}
+
+.page-title{
+font-size:68px;
+font-weight:800;
+line-height:1.1;
+}
+
+.page-desc{
+margin-top:18px;
+font-size:18px;
+color:#94a3b8;
+line-height:1.7;
+max-width:900px;
+}
+
+.section-title{
+margin-top:50px;
+font-size:36px;
+font-weight:800;
+margin-bottom:24px;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+gap:24px;
+}
+
+/* CARD */
+.contest-card{
+background:#020617;
+padding:28px;
+border-radius:22px;
+cursor:pointer;
+transition:0.28s ease;
+position:relative;
+overflow:hidden;
+box-shadow:0 10px 25px rgba(0,0,0,0.35);
+}
+
+.contest-card::before{
+content:"";
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:4px;
+background:#3b82f6;
+transform:scaleX(0);
+transform-origin:left;
+transition:0.28s ease;
+}
+
+.contest-card:hover{
+transform:translateY(-8px);
+}
+
+.contest-card:hover::before{
+transform:scaleX(1);
+}
+
+.contest-card h3{
+font-size:30px;
+margin-bottom:14px;
+}
+
+.contest-card p{
+color:#94a3b8;
+line-height:1.8;
+font-size:16px;
+}
+
+/* POPUP */
+.popup{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.75);
+display:none;
+justify-content:center;
+align-items:center;
+z-index:999;
+padding:20px;
+}
+
+.popup-box{
+background:#020617;
+padding:35px;
+border-radius:22px;
+width:100%;
+max-width:760px;
+max-height:90vh;
+overflow-y:auto;
+box-shadow:0 10px 25px rgba(0,0,0,0.35);
+}
+
+.popup-box h2{
+font-size:40px;
+margin-bottom:18px;
+}
+
+.popup-box p{
+color:#94a3b8;
+line-height:1.8;
+font-size:17px;
+margin-bottom:12px;
+}
+
+.problem-list{
+margin-top:18px;
+background:#111827;
+padding:20px;
+border-radius:16px;
+}
+
+.problem-list h3{
+margin-bottom:14px;
+font-size:24px;
+}
+
+.problem-list li{
+margin-bottom:10px;
+color:#cbd5e1;
+}
+
+.close-btn{
+margin-top:20px;
+padding:14px 22px;
+border:none;
+border-radius:12px;
+background:#3b82f6;
+color:white;
+font-weight:700;
+cursor:pointer;
+}
+
+.empty{
+background:#020617;
+padding:30px;
+border-radius:20px;
+color:#94a3b8;
+}
+
+@media(max-width:900px){
+
+.page-wrap{
+padding:35px 20px;
+}
+
+.page-title{
+font-size:46px;
+}
+
+.popup-box h2{
+font-size:30px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+
+<div class="logo">CodeArena</div>
+
+<button class="user-btn"
+onclick="window.location.href='admin.html'">
+← Admin Panel
+</button>
+
+</nav>
+
+<div class="page-wrap">
+
+<h1 class="page-title">Past Contests</h1>
+
+<p class="page-desc">
+Browse previously conducted contests. Click any contest card to view complete contest details.
+</p>
+
+<h2 class="section-title">Contest Archive</h2>
+
+<div class="grid" id="contestGrid"></div>
+
+</div>
+
+<!-- POPUP -->
+<div class="popup" id="popup">
+
+<div class="popup-box">
+
+<h2 id="popTitle">Contest</h2>
+
+<p id="popDate"></p>
+<p id="popDuration"></p>
+<p id="popProblems"></p>
+<p id="popParticipants"></p>
+<p id="popTopper"></p>
+
+<div class="problem-list">
+<h3>Problems Given</h3>
+<ul id="problemItems"></ul>
+</div>
+
+<button class="close-btn"
+onclick="closePopup()">
+Close
+</button>
+
+</div>
+
+</div>
+
+<script>
+
+/* LOAD CONTESTS */
+let contests =
+JSON.parse(localStorage.getItem("contests")) || [];
+
+let grid =
+document.getElementById("contestGrid");
+
+if(contests.length === 0){
+
+grid.innerHTML =
+`<div class="empty">
+No past contests available yet.
+</div>`;
+
+}else{
+
+contests.forEach((item,index)=>{
+
+grid.innerHTML += `
+
+<div class="contest-card"
+onclick="openContest(${index})">
+
+<h3>${item.contestName}</h3>
+
+<p>
+Date: ${item.contestDate}<br>
+Duration: ${item.contestDuration}
+</p>
+
+</div>
+
+`;
+
+});
+
+}
+
+/* OPEN CONTEST */
+function openContest(index){
+
+let item = contests[index];
+
+/* RANDOM DEMO DATA */
+let topperNames = [
+"Jaskaran",
+"Rahul",
+"Aryan",
+"Priya",
+"Harsh"
+];
+
+let randomTopper =
+topperNames[Math.floor(Math.random()*topperNames.length)];
+
+let participants =
+Math.floor(Math.random()*150)+50;
+
+/* PROBLEMS LIST */
+let sampleProblems = [
+"Sum of Two Numbers",
+"Difference of Numbers",
+"Array Rotation",
+"String Reverse",
+"Binary Search",
+"Graph Traversal",
+"Dynamic Programming"
+];
+
+let list = "";
+
+for(let i=0;i<item.contestProblems;i++){
+
+list += `<li>${sampleProblems[i]}</li>`;
+
+}
+
+document.getElementById("popTitle").innerText =
+item.contestName;
+
+document.getElementById("popDate").innerText =
+"Date: " + item.contestDate;
+
+document.getElementById("popDuration").innerText =
+"Duration: " + item.contestDuration;
+
+document.getElementById("popProblems").innerText =
+"Number of Problems: " + item.contestProblems;
+
+document.getElementById("popParticipants").innerText =
+"Participants: " + participants;
+
+document.getElementById("popTopper").innerText =
+"Top Learner: " + randomTopper;
+
+document.getElementById("problemItems").innerHTML =
+list;
+
+document.getElementById("popup").style.display =
+"flex";
+
+}
+
+/* CLOSE */
+function closePopup(){
+
+document.getElementById("popup").style.display =
+"none";
+
+}
+
+</script>
+
+</body>
+</html>

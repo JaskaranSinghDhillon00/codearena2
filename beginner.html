@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CodeArena - Beginner Problems</title>
+<link rel="stylesheet" href="codestyles.css">
+
+<style>
+
+/* PAGE */
+.page-wrap{
+padding:50px 40px;
+}
+
+/* HEADER */
+.level-title{
+font-size:68px;
+font-weight:800;
+color:white;
+line-height:1.1;
+}
+
+.level-desc{
+margin-top:18px;
+font-size:18px;
+color:#94a3b8;
+max-width:900px;
+line-height:1.7;
+}
+
+/* GRID */
+.problem-grid{
+margin-top:45px;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(340px,1fr));
+gap:34px;
+}
+
+/* CARD */
+.problem-card{
+background:#020617;
+border-radius:18px;
+padding:28px;
+cursor:pointer;
+transition:0.28s ease;
+position:relative;
+overflow:hidden;
+border:1px solid rgba(255,255,255,0.03);
+min-height:250px;
+}
+
+.problem-card::before{
+content:"";
+position:absolute;
+left:0;
+top:0;
+width:100%;
+height:4px;
+background:#3b82f6;
+transform:scaleX(0);
+transform-origin:left;
+transition:0.28s ease;
+}
+
+.problem-card:hover{
+transform:translateY(-8px);
+box-shadow:0 14px 28px rgba(0,0,0,0.35);
+}
+
+.problem-card:hover::before{
+transform:scaleX(1);
+}
+
+/* TITLE */
+.problem-card h2{
+font-size:26px;
+line-height:1.35;
+color:white;
+margin-bottom:18px;
+}
+
+/* DESC */
+.problem-card p{
+font-size:17px;
+color:#94a3b8;
+line-height:1.7;
+}
+
+/* TAG */
+.tag{
+display:inline-block;
+margin-top:22px;
+padding:10px 16px;
+border-radius:30px;
+background:#1e293b;
+color:#60a5fa;
+font-size:15px;
+font-weight:700;
+}
+
+/* STATUS */
+.status{
+display:inline-block;
+margin-top:16px;
+padding:8px 14px;
+border-radius:25px;
+font-size:14px;
+font-weight:700;
+}
+
+.done{
+background:#14532d;
+color:#4ade80;
+}
+
+.wrong{
+background:#7f1d1d;
+color:#f87171;
+}
+
+.pending{
+background:#1e293b;
+color:#94a3b8;
+}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+
+.page-wrap{
+padding:40px 25px;
+}
+
+.level-title{
+font-size:48px;
+}
+
+.problem-grid{
+grid-template-columns:1fr;
+gap:22px;
+}
+
+.problem-card{
+min-height:auto;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+
+<div class="logo">CodeArena</div>
+
+<button class="user-btn"
+onclick="window.location.href='problems.html'">
+← Back
+</button>
+
+</nav>
+
+<!-- PAGE -->
+<div class="page-wrap">
+
+<h1 class="level-title">
+Beginner Problems
+</h1>
+
+<p class="level-desc">
+Start your coding journey with beginner-friendly problems based on
+operators, loops, arithmetic logic and fundamentals.
+Solve them one by one and track your progress.
+</p>
+
+<!-- GRID -->
+<div class="problem-grid">
+
+<!-- SUM -->
+<div class="problem-card"
+onclick="location.href='solve.html?id=sum'">
+
+<h2>1. Sum of Two Numbers</h2>
+
+<p>
+Given two integers A and B, print their sum.
+</p>
+
+<div class="tag">Easy</div><br>
+
+<div class="status pending" id="sumStatus">
+Not Done
+</div>
+
+</div>
+
+<!-- DIFFERENCE -->
+<div class="problem-card"
+onclick="location.href='solve.html?id=difference'">
+
+<h2>2. Difference of Two Numbers</h2>
+
+<p>
+Given two integers A and B, print A - B.
+</p>
+
+<div class="tag">Easy</div><br>
+
+<div class="status pending" id="differenceStatus">
+Not Done
+</div>
+
+</div>
+
+<!-- PRODUCT -->
+<div class="problem-card"
+onclick="location.href='solve.html?id=product'">
+
+<h2>3. Product of Two Numbers</h2>
+
+<p>
+Given two integers A and B, print their product.
+</p>
+
+<div class="tag">Easy</div><br>
+
+<div class="status pending" id="productStatus">
+Not Done
+</div>
+
+</div>
+
+<!-- FACTORIAL -->
+<div class="problem-card"
+onclick="location.href='solve.html?id=factorial'">
+
+<h2>4. Factorial of Number</h2>
+
+<p>
+Given an integer N, print factorial of N.
+</p>
+
+<div class="tag">Easy</div><br>
+
+<div class="status pending" id="factorialStatus">
+Not Done
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+/* STATUS LOAD */
+function loadStatus(problemId){
+
+let result = localStorage.getItem(problemId);
+
+let box = document.getElementById(problemId + "Status");
+
+if(result === "correct"){
+
+box.innerText = "Completed ✅";
+box.className = "status done";
+
+}
+else if(result === "wrong"){
+
+box.innerText = "Wrong ❌";
+box.className = "status wrong";
+
+}
+else{
+
+box.innerText = "Not Done";
+box.className = "status pending";
+
+}
+
+}
+
+loadStatus("sum");
+loadStatus("difference");
+loadStatus("product");
+loadStatus("factorial");
+
+</script>
+
+</body>
+</html>

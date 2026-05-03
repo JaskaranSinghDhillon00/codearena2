@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CodeArena - Contests</title>
+<link rel="stylesheet" href="codestyles.css">
+
+<style>
+
+body{
+background:#0b1120;
+color:white;
+font-family:"Segoe UI",sans-serif;
+}
+
+.page-wrap{
+padding:50px 40px;
+max-width:1300px;
+margin:auto;
+}
+
+.hero-title{
+font-size:72px;
+font-weight:800;
+line-height:1.1;
+}
+
+.hero-desc{
+margin-top:18px;
+font-size:19px;
+color:#94a3b8;
+line-height:1.7;
+max-width:900px;
+}
+
+.section-title{
+margin-top:55px;
+font-size:38px;
+font-weight:800;
+margin-bottom:24px;
+}
+
+.live-box,
+.card-box,
+.table-box{
+background:#020617;
+border-radius:22px;
+box-shadow:0 10px 25px rgba(0,0,0,0.35);
+}
+
+.live-box{
+padding:35px;
+position:relative;
+overflow:hidden;
+}
+
+.live-box::before,
+.card-box::before{
+content:"";
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:4px;
+background:#3b82f6;
+}
+
+.live-top{
+display:flex;
+justify-content:space-between;
+flex-wrap:wrap;
+gap:20px;
+align-items:center;
+}
+
+.live-name{
+font-size:34px;
+font-weight:800;
+}
+
+.live-meta{
+color:#94a3b8;
+line-height:1.7;
+margin-top:10px;
+}
+
+.timer{
+font-size:34px;
+font-weight:800;
+color:#60a5fa;
+}
+
+.join-btn{
+margin-top:24px;
+padding:14px 24px;
+border:none;
+border-radius:12px;
+background:#3b82f6;
+color:white;
+font-weight:700;
+cursor:pointer;
+transition:0.25s ease;
+}
+
+.join-btn:hover{
+background:#2563eb;
+transform:translateY(-3px);
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+gap:24px;
+}
+
+.card-box{
+padding:28px;
+position:relative;
+overflow:hidden;
+transition:0.28s ease;
+cursor:pointer;
+}
+
+.card-box:hover{
+transform:translateY(-8px);
+}
+
+.card-box h3{
+font-size:28px;
+margin-bottom:12px;
+}
+
+.card-box p{
+color:#94a3b8;
+line-height:1.7;
+}
+
+.table-box{
+overflow:hidden;
+}
+
+.row-head,
+.row{
+display:grid;
+grid-template-columns:2fr 1fr 1fr 1fr;
+gap:15px;
+padding:20px 24px;
+}
+
+.row-head{
+background:#111827;
+color:#60a5fa;
+font-weight:700;
+}
+
+.row{
+border-top:1px solid rgba(255,255,255,0.05);
+}
+
+.rank{
+color:#60a5fa;
+font-weight:800;
+}
+
+@media(max-width:900px){
+
+.page-wrap{
+padding:35px 20px;
+}
+
+.hero-title{
+font-size:48px;
+}
+
+.section-title{
+font-size:30px;
+}
+
+.row-head,
+.row{
+grid-template-columns:1fr;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+
+<div class="logo">CodeArena</div>
+
+<button class="user-btn"
+onclick="window.location.href='codearena.html'">
+← Home
+</button>
+
+</nav>
+
+<div class="page-wrap">
+
+<h1 class="hero-title">Compete. Solve. Win.</h1>
+
+<p class="hero-desc">
+Challenge yourself in coding contests, compete with others,
+improve ranking and become stronger every week.
+</p>
+
+<!-- LIVE CONTEST -->
+<h2 class="section-title">Live Contest</h2>
+
+<div class="live-box">
+
+<div class="live-top">
+
+<div>
+
+<div class="live-name" id="liveName">
+Weekly Challenge #1
+</div>
+
+<div class="live-meta" id="liveMeta">
+Duration: 90 Minutes<br>
+Problems: 4<br>
+Participants: 128
+</div>
+
+</div>
+
+<div class="timer" id="timer">
+01:30:00
+</div>
+
+</div>
+
+<button class="join-btn"
+onclick="joinContest(currentContestId)">
+Join Contest
+</button>
+
+</div>
+
+<!-- UPCOMING -->
+<h2 class="section-title">Upcoming Contests</h2>
+
+<div class="grid" id="contestGrid">
+
+</div>
+
+<!-- PAST -->
+<h2 class="section-title">Past Contests</h2>
+
+<div class="table-box">
+
+<div class="row-head">
+<div>Contest</div>
+<div>Winner</div>
+<div>Participants</div>
+<div>Problems</div>
+</div>
+
+<div class="row">
+<div>Starter Cup</div>
+<div>Rahul</div>
+<div>104</div>
+<div>4</div>
+</div>
+
+<div class="row">
+<div>Array Arena</div>
+<div>Jaskaran</div>
+<div>89</div>
+<div>5</div>
+</div>
+
+</div>
+
+<!-- TOP USERS -->
+<h2 class="section-title">Top Performers</h2>
+
+<div class="grid">
+
+<div class="card-box">
+<h3><span class="rank">#1</span> Jaskaran</h3>
+<p>Rating: 1860</p>
+</div>
+
+<div class="card-box">
+<h3><span class="rank">#2</span> Aryan</h3>
+<p>Rating: 1780</p>
+</div>
+
+<div class="card-box">
+<h3><span class="rank">#3</span> Rahul</h3>
+<p>Rating: 1705</p>
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+/* TIMER */
+let time = 5400;
+
+setInterval(function(){
+
+let h = Math.floor(time / 3600);
+let m = Math.floor((time % 3600) / 60);
+let s = time % 60;
+
+document.getElementById("timer").innerText =
+String(h).padStart(2,"0")+":"+
+String(m).padStart(2,"0")+":"+
+String(s).padStart(2,"0");
+
+if(time > 0){
+time--;
+}
+
+},1000);
+
+/* LOAD CONTESTS */
+let contests =
+JSON.parse(localStorage.getItem("contests")) || [];
+
+let grid =
+document.getElementById("contestGrid");
+
+let currentContestId = 0;
+
+/* DEFAULT */
+if(contests.length === 0){
+
+grid.innerHTML = `
+<div class="card-box">
+<h3>No Contest Added</h3>
+<p>Administrator has not added contests yet.</p>
+</div>
+`;
+
+}else{
+
+contests.forEach((item,index)=>{
+
+grid.innerHTML += `
+
+<div class="card-box"
+onclick="joinContest(${index})">
+
+<h3>${item.contestName}</h3>
+
+<p>
+Date: ${item.contestDate}<br>
+Duration: ${item.contestDuration}<br>
+Level: ${item.contestLevel}<br>
+Problems: ${item.contestProblems}
+</p>
+
+<button class="join-btn"
+onclick="event.stopPropagation(); joinContest(${index})">
+Join Contest
+</button>
+
+</div>
+
+`;
+
+});
+
+/* Latest Contest = Live */
+let latest =
+contests[contests.length - 1];
+
+currentContestId =
+contests.length - 1;
+
+document.getElementById("liveName").innerText =
+latest.contestName;
+
+document.getElementById("liveMeta").innerHTML =
+`
+Duration: ${latest.contestDuration}<br>
+Problems: ${latest.contestProblems}<br>
+Level: ${latest.contestLevel}
+`;
+
+}
+
+/* JOIN CONTEST */
+function joinContest(id){
+
+let user =
+localStorage.getItem("loggedUser");
+
+if(!user){
+
+alert("Please login first.");
+window.location.href="codearena.html";
+return;
+
+}
+
+window.location.href =
+"contestsolve.html?id=" + id;
+
+}
+
+</script>
+
+</body>
+</html>

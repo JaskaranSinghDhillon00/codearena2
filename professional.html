@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CodeArena - Professional Problems</title>
+<link rel="stylesheet" href="codestyles.css">
+
+<style>
+.page-wrap{padding:50px 40px;}
+.level-title{font-size:68px;font-weight:800;color:#fff;line-height:1.1;}
+.level-desc{margin-top:18px;font-size:18px;color:#94a3b8;max-width:950px;line-height:1.7;}
+
+.problem-grid{
+margin-top:45px;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(340px,1fr));
+gap:34px;
+}
+
+.problem-card{
+background:#020617;
+border-radius:18px;
+padding:28px;
+cursor:pointer;
+transition:.28s ease;
+position:relative;
+overflow:hidden;
+min-height:255px;
+border:1px solid rgba(255,255,255,.03);
+}
+
+.problem-card::before{
+content:"";
+position:absolute;
+left:0;top:0;
+width:100%;
+height:4px;
+background:#3b82f6;
+transform:scaleX(0);
+transform-origin:left;
+transition:.28s ease;
+}
+
+.problem-card:hover{
+transform:translateY(-8px);
+box-shadow:0 14px 28px rgba(0,0,0,.35);
+}
+
+.problem-card:hover::before{
+transform:scaleX(1);
+}
+
+.problem-card h2{
+font-size:26px;
+line-height:1.35;
+color:#fff;
+margin-bottom:18px;
+}
+
+.problem-card p{
+font-size:17px;
+color:#94a3b8;
+line-height:1.7;
+}
+
+.tag{
+display:inline-block;
+margin-top:22px;
+padding:10px 16px;
+border-radius:30px;
+background:#1e293b;
+color:#60a5fa;
+font-size:15px;
+font-weight:700;
+}
+
+.status{
+display:inline-block;
+margin-top:16px;
+padding:8px 14px;
+border-radius:25px;
+font-size:14px;
+font-weight:700;
+}
+
+.done{background:#14532d;color:#4ade80;}
+.wrong{background:#7f1d1d;color:#f87171;}
+.pending{background:#1e293b;color:#94a3b8;}
+
+@media(max-width:900px){
+.page-wrap{padding:40px 25px;}
+.level-title{font-size:48px;}
+.problem-grid{grid-template-columns:1fr;gap:22px;}
+.problem-card{min-height:auto;}
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+<div class="logo">CodeArena</div>
+
+<button class="user-btn"
+onclick="window.location.href='problems.html'">
+← Back
+</button>
+</nav>
+
+<div class="page-wrap">
+
+<h1 class="level-title">Professional Problems</h1>
+
+<p class="level-desc">
+Master advanced algorithms using Dynamic Programming,
+Graphs and Segment Tree challenges.
+</p>
+
+<div class="problem-grid">
+
+<div class="problem-card" onclick="location.href='solve.html?id=knapsack'">
+<h2>1. 0/1 Knapsack</h2>
+<p>Maximize value within bag capacity using DP.</p>
+<div class="tag">Dynamic Programming</div><br>
+<div class="status pending" id="knapsackStatus">Not Done</div>
+</div>
+
+<div class="problem-card" onclick="location.href='solve.html?id=lis'">
+<h2>2. Longest Increasing Subsequence</h2>
+<p>Find longest increasing subsequence length.</p>
+<div class="tag">Dynamic Programming</div><br>
+<div class="status pending" id="lisStatus">Not Done</div>
+</div>
+
+<div class="problem-card" onclick="location.href='solve.html?id=bfs'">
+<h2>3. BFS Traversal</h2>
+<p>Perform Breadth First Search traversal.</p>
+<div class="tag">Graph</div><br>
+<div class="status pending" id="bfsStatus">Not Done</div>
+</div>
+
+<div class="problem-card" onclick="location.href='solve.html?id=dijkstra'">
+<h2>4. Shortest Path</h2>
+<p>Find shortest path using Dijkstra algorithm.</p>
+<div class="tag">Graph</div><br>
+<div class="status pending" id="dijkstraStatus">Not Done</div>
+</div>
+
+<div class="problem-card" onclick="location.href='solve.html?id=rangesum'">
+<h2>5. Range Sum Query</h2>
+<p>Answer range sum queries efficiently.</p>
+<div class="tag">Segment Tree</div><br>
+<div class="status pending" id="rangesumStatus">Not Done</div>
+</div>
+
+<div class="problem-card" onclick="location.href='solve.html?id=rangemin'">
+<h2>6. Range Minimum Query</h2>
+<p>Find minimum values in given ranges.</p>
+<div class="tag">Segment Tree</div><br>
+<div class="status pending" id="rangeminStatus">Not Done</div>
+</div>
+
+</div>
+</div>
+
+<script>
+function loadStatus(id){
+let result=localStorage.getItem(id);
+let box=document.getElementById(id+"Status");
+
+if(result==="correct"){
+box.innerText="Completed ✅";
+box.className="status done";
+}
+else if(result==="wrong"){
+box.innerText="Wrong ❌";
+box.className="status wrong";
+}
+else{
+box.innerText="Not Done";
+box.className="status pending";
+}
+}
+
+loadStatus("knapsack");
+loadStatus("lis");
+loadStatus("bfs");
+loadStatus("dijkstra");
+loadStatus("rangesum");
+loadStatus("rangemin");
+</script>
+
+</body>
+</html>
